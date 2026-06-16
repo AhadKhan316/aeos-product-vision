@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AEOS | AI Event Operating System</title>
+    <meta
+      name="description"
+      content="AEOS is an AI-powered operating system for events, community, CRM, memberships, certificates, donations and automation."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <path d="M7 2v4M17 2v4M3 9h18M5 6h14a2 2 0 0 1 2 2v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a2 2 0 0 1 2-2Z" />
+      </symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24">
+        <path d="M16 19a4 4 0 0 0-8 0M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 6a4 4 0 0 0-3-3.86M17 5.5a4 4 0 0 1 0 7.8M5 5.5a4 4 0 0 0 0 7.8M2 19a4 4 0 0 1 3-3.86" />
+      </symbol>
+      <symbol id="icon-ticket" viewBox="0 0 24 24">
+        <path d="M4 8a3 3 0 0 0 0 8v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2a3 3 0 0 0 0-8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2Zm8-3v14" />
+      </symbol>
+      <symbol id="icon-scan" viewBox="0 0 24 24">
+        <path d="M4 8V6a2 2 0 0 1 2-2h2M20 8V6a2 2 0 0 0-2-2h-2M4 16v2a2 2 0 0 0 2 2h2M20 16v2a2 2 0 0 1-2 2h-2M8 12h8M8 9h8M8 15h6" />
+      </symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24">
+        <path d="m12 2 1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8ZM19 15l.9 2.6L22.5 19l-2.6.9L19 22l-.9-2.1-2.6-.9 2.6-1.4ZM5 15l.9 2.6L8.5 19l-2.6.9L5 22l-.9-2.1L1.5 19l2.6-1.4Z" />
+      </symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24">
+        <path d="M4 20h16M7 17V9M12 17V5M17 17v-6" />
+      </symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path d="M12 21s-7-4.7-9-9.2C1 7.7 3.2 4 7.1 4c2 0 3.8 1 4.9 2.5C13 5 14.9 4 16.9 4 20.8 4 23 7.7 21 11.8 19 16.3 12 21 12 21Z" />
+      </symbol>
+      <symbol id="icon-certificate" viewBox="0 0 24 24">
+        <path d="M7 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4l-4 4v-4H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 5h4m-4 4h6" />
+      </symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24">
+        <path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 15h4" />
+      </symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24">
+        <path d="M3 12h18M12 3a15 15 0 0 1 4 9 15 15 0 0 1-4 9 15 15 0 0 1-4-9 15 15 0 0 1 4-9Zm0 0a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z" />
+      </symbol>
+      <symbol id="icon-database" viewBox="0 0 24 24">
+        <path d="M4 7c0 1.7 3.6 3 8 3s8-1.3 8-3-3.6-3-8-3-8 1.3-8 3Zm0 0v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7m-16 5v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5" />
+      </symbol>
+      <symbol id="icon-rocket" viewBox="0 0 24 24">
+        <path d="M14 4c3.5-.3 5.7 1.9 6 5.4l-4.7 4.7-5.9-5.9L14 4Zm-5.9 4L3.4 12.7c-.7.7-.7 1.9 0 2.6l5.3 5.3c.7.7 1.9.7 2.6 0l4.7-4.7L8.1 8Zm-1 8.9L3 21l4.1-1.1" />
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z" />
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+    </svg>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top">AEOS</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="site-nav" id="site-nav">
+          <a href="#product">Product</a>
+          <a href="#modules">Modules</a>
+          <a href="#stack">Stack</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#roadmap">Roadmap</a>
+        </nav>
+        <div class="header-actions">
+          <a class="ghost-link" href="#modules">View Modules</a>
+          <a class="cta cta-solid" href="#pricing">Book a Demo</a>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero section reveal" id="product">
+          <div class="hero-copy">
+            <p class="micro-copy">Built for modern event teams</p>
+            <h1>AI Event Operating System</h1>
+            <p class="lead">
+              AEOS brings events, community, CRM, memberships and AI automation
+              into one operating system for organizations that run programs at
+              scale.
+            </p>
+            <div class="hero-actions">
+              <a class="cta cta-solid" href="#pricing">Book a Demo</a>
+              <a class="cta cta-outline" href="#modules">
+                View Modules
+                <svg><use href="#icon-arrow"></use></svg>
+              </a>
+            </div>
+            <div class="hero-proof">
+              <div>
+                <strong>All-in-one platform</strong>
+                <span>Event ops, AI assistants, CRM, memberships and donor journeys.</span>
+              </div>
+              <div>
+                <strong>Designed for Pakistan and beyond</strong>
+                <span>Multi-language automation, WhatsApp flows and long-term data moat.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-preview">
+            <article class="preview-shell">
+              <aside class="preview-sidebar">
+                <div class="preview-brand">AEOS</div>
+                <ul>
+                  <li class="is-active">Overview</li>
+                  <li>Events</li>
+                  <li>Community</li>
+                  <li>CRM</li>
+                  <li>Marketing</li>
+                  <li>Automation</li>
+                  <li>Analytics</li>
+                </ul>
+              </aside>
+              <div class="preview-main">
+                <div class="preview-topbar">
+                  <div>
+                    <h2>Good morning, Program Team</h2>
+                    <p>Here is what is happening across your event ecosystem.</p>
+                  </div>
+                  <span class="date-pill">June 2026 cycle</span>
+                </div>
+
+                <div class="preview-grid">
+                  <section class="event-list card">
+                    <h3>Upcoming Events</h3>
+                    <div class="mini-event">
+                      <div class="mini-event-thumb coral"></div>
+                      <div>
+                        <strong>World Arts Summit</strong>
+                        <span>Registration open • 782 seats reserved</span>
+                      </div>
+                    </div>
+                    <div class="mini-event">
+                      <div class="mini-event-thumb teal"></div>
+                      <div>
+                        <strong>Teacher Leadership Bootcamp</strong>
+                        <span>Hybrid format • WhatsApp reminders scheduled</span>
+                      </div>
+                    </div>
+                    <div class="mini-event">
+                      <div class="mini-event-thumb gold"></div>
+                      <div>
+                        <strong>Women in Cinema Forum</strong>
+                        <span>Film submissions and jury scoring live</span>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="metric-stack">
+                    <article class="metric-card card">
+                      <div class="metric-title">Registrations</div>
+                      <strong>1,334</strong>
+                      <span>18.6% above last cycle</span>
+                      <div class="spark teal-line"></div>
+                    </article>
+                    <article class="metric-card card">
+                      <div class="metric-title">Revenue</div>
+                      <strong>PKR 1.28M</strong>
+                      <span>Paid tickets, memberships and donations</span>
+                      <div class="spark coral-line"></div>
+                    </article>
+                  </section>
+                </div>
+              </div>
+            </article>
+
+            <article class="floating-card whatsapp-card">
+              <div class="floating-header">
+                <span class="icon-wrap">
+                  <svg><use href="#icon-spark"></use></svg>
+                </span>
+                <div>
+                  <strong>AEOS AI Assistant</strong>
+                  <span>Active on WhatsApp</span>
+                </div>
+              </div>
+              <p class="message-bubble">
+                Mushaira registration
+              </p>
+              <p class="message-bubble reply">
+                Event found. Registering attendee, generating payment link and QR
+                ticket in Urdu.
+              </p>
+            </article>
+
+            <article class="floating-card leads-card">
+              <h3>Top Leads</h3>
+              <ul>
+                <li><span>Nadia Khan</span><em>High-value donor</em></li>
+                <li><span>Punjab Arts Circle</span><em>Warm membership lead</em></li>
+                <li><span>NUST Alumni Desk</span><em>Frequent registrant</em></li>
+              </ul>
+            </article>
+
+            <article class="floating-card member-card">
+              <div class="member-card-top">
+                <span>AEOS Community</span>
+                <strong>Member Pass</strong>
+              </div>
+              <div class="qr-block"></div>
+              <p>Family membership, renewal and QR verification inside one app.</p>
+            </article>
+
+            <article class="floating-card engagement-card">
+              <h3>Engagement Overview</h3>
+              <div class="ring-chart">
+                <span>68%</span>
+              </div>
+              <p>AI explains why attendance moved and which campaign to send next.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="customer-band reveal" aria-label="Customer segments">
+          <div class="band-label">Trusted design direction for the organizations AEOS will serve</div>
+          <div class="customer-grid">
+            <span>Arts Councils</span>
+            <span>NGOs</span>
+            <span>Universities</span>
+            <span>Schools</span>
+            <span>Training Institutes</span>
+            <span>Conferences</span>
+            <span>Film Festivals</span>
+            <span>Corporate Events</span>
+            <span>Chambers of Commerce</span>
+            <span>Government Programs</span>
+            <span>Exhibitions</span>
+            <span>Trade Shows</span>
+          </div>
+        </section>
+
+        <section class="section platform-section reveal" id="modules">
+          <div class="section-heading centered">
+            <p class="micro-copy">One operating system for every event and every relationship</p>
+            <h2>From registration to recognition. From leads to lifelong communities.</h2>
+            <p>
+              AEOS is not just event software. It is the operating system where
+              registrations, memberships, certificates, campaigns, donor journeys
+              and AI workflows finally work together.
+            </p>
+          </div>
+
+          <div class="platform-showcase">
+            <article class="feature-panel large-card">
+              <div class="tag">Featured</div>
+              <h3>End-to-end event management, reimagined</h3>
+              <p>
+                Create public, private, invite-only, hybrid or paid events with
+                dynamic forms, conditional registration flows, team and family
+                tickets, add-ons, QR passes and mobile check-in.
+              </p>
+              <ul class="feature-list">
+                <li>
+                  <svg><use href="#icon-calendar"></use></svg>
+                  Dynamic forms, conditional fields and ticket categories
+                </li>
+                <li>
+                  <svg><use href="#icon-ticket"></use></svg>
+                  VIP, group, family and add-on ticket logic
+                </li>
+                <li>
+                  <svg><use href="#icon-scan"></use></svg>
+                  Offline QR check-in with instant sync when connectivity returns
+                </li>
+                <li>
+                  <svg><use href="#icon-certificate"></use></svg>
+                  Auto-generated certificates and QR verification pages
+                </li>
+              </ul>
+              <a class="cta cta-dark" href="#stack">Explore Architecture</a>
+            </article>
+
+            <div class="module-mosaic">
+              <article class="module-card card">
+                <span class="module-icon coral">
+                  <svg><use href="#icon-users"></use></svg>
+                </span>
+                <h3>CRM & Contacts</h3>
+                <p>Every attendee becomes a lead with history, interests, scoring and next-best action.</p>
+              </article>
+              <article class="module-card card">
+                <span class="module-icon teal">
+                  <svg><use href="#icon-ticket"></use></svg>
+                </span>
+                <h3>Memberships</h3>
+                <p>Cards, renewal cycles, expiry tracking and family plans inside the same app.</p>
+              </article>
+              <article class="module-card card">
+                <span class="module-icon sand">
+                  <svg><use href="#icon-certificate"></use></svg>
+                </span>
+                <h3>Certificates</h3>
+                <p>Design once, auto-generate, send instantly and verify with QR-backed authenticity.</p>
+              </article>
+              <article class="module-card card">
+                <span class="module-icon coral">
+                  <svg><use href="#icon-heart"></use></svg>
+                </span>
+                <h3>Donations</h3>
+                <p>One-time giving, monthly support, campaign pages and AI donor retention insights.</p>
+              </article>
+              <article class="module-card card">
+                <span class="module-icon teal">
+                  <svg><use href="#icon-phone"></use></svg>
+                </span>
+                <h3>Mobile App</h3>
+                <p>Single app for every organization with tickets, cards, alerts, schedules and certificates.</p>
+              </article>
+              <article class="module-card card">
+                <span class="module-icon gold">
+                  <svg><use href="#icon-chart"></use></svg>
+                </span>
+                <h3>Analytics & Insights</h3>
+                <p>Dashboards that show what happened and AI summaries that explain why it happened.</p>
+              </article>
+            </div>
+
+            <article class="assistant-panel large-card">
+              <div class="assistant-heading">
+                <span class="icon-wrap">
+                  <svg><use href="#icon-spark"></use></svg>
+                </span>
+                <div>
+                  <h3>AI WhatsApp Assistant</h3>
+                  <p>English, Urdu and Arabic by default</p>
+                </div>
+              </div>
+              <div class="assistant-action-list">
+                <button type="button">Create an event</button>
+                <button type="button">Send WhatsApp campaign</button>
+                <button type="button">Check event analytics</button>
+                <button type="button">Generate certificate</button>
+              </div>
+              <div class="assistant-chat">
+                <p class="chat-line user">Mujhe next theatre workshop me register kar do.</p>
+                <p class="chat-line bot">
+                  Workshop mil gaya. Seat reserve ho rahi hai, payment request send
+                  kar di gayi hai, aur QR pass app me add ho jayega.
+                </p>
+              </div>
+              <div class="assistant-note">
+                AI can search events, complete registration, send tickets, guide payments
+                and answer policy questions from uploaded PDFs and rules.
+              </div>
+            </article>
+          </div>
+
+          <div class="journey-ribbon">
+            <div class="journey-step">
+              <span>1</span>
+              <strong>Register</strong>
+              <p>Dynamic forms and multi-seat booking</p>
+            </div>
+            <div class="journey-step">
+              <span>2</span>
+              <strong>Ticket Issued</strong>
+              <p>QR passes, wallets and WhatsApp delivery</p>
+            </div>
+            <div class="journey-step">
+              <span>3</span>
+              <strong>Check-in</strong>
+              <p>Offline scan with instant sync</p>
+            </div>
+            <div class="journey-step">
+              <span>4</span>
+              <strong>Engagement</strong>
+              <p>Community, sessions and donor journeys</p>
+            </div>
+            <div class="journey-step">
+              <span>5</span>
+              <strong>Certificate</strong>
+              <p>Verified proof, records and follow-up automation</p>
+            </div>
+          </div>
+
+          <div class="capability-grid">
+            <article class="capability-card card">
+              <h3>Membership that builds stronger communities</h3>
+              <p>
+                Especially powerful for arts councils, universities and chambers
+                that need recurring value beyond one event.
+              </p>
+            </article>
+            <article class="capability-card card">
+              <h3>Community & groups built into the platform</h3>
+              <p>
+                Forums, discussions, networking and organization-specific groups,
+                like a focused community layer instead of another disconnected tool.
+              </p>
+            </article>
+            <article class="capability-card card">
+              <h3>Film festival workflows without FilmFreeway lock-in</h3>
+              <p>
+                Submissions, jury scoring, screening schedules and awards in a
+                workflow tailored to local festival operations.
+              </p>
+            </article>
+            <article class="capability-card card">
+              <h3>AI marketing and content creation out of the box</h3>
+              <p>
+                Campaign text, reminders, press releases, captions and follow-ups
+                generated from live event and attendee context.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section stack-section reveal" id="stack">
+          <div class="section-heading split">
+            <div>
+              <p class="micro-copy">Technology stack</p>
+              <h2>Built for scale, shared code and long-term AI flexibility</h2>
+            </div>
+            <p>
+              The stack balances fast product delivery with enterprise readiness:
+              one web layer, one mobile strategy, one backend architecture and one
+              data model that can compound over time.
+            </p>
+          </div>
+
+          <div class="stack-grid">
+            <article class="stack-card card">
+              <h3>Frontend</h3>
+              <ul>
+                <li>Next.js 16 + React 19 + TypeScript for the web platform</li>
+                <li>React Native Expo for a shared mobile app across organizations</li>
+                <li>Design system reuse, shared validation and unified flows</li>
+              </ul>
+            </article>
+            <article class="stack-card card">
+              <h3>Backend</h3>
+              <ul>
+                <li>NestJS on Node.js with modular domain architecture</li>
+                <li>Event, CRM, membership, fundraising and content services</li>
+                <li>Clean boundaries that make AI workflows and integrations safer</li>
+              </ul>
+            </article>
+            <article class="stack-card card">
+              <h3>Data & Infrastructure</h3>
+              <ul>
+                <li>PostgreSQL + Prisma for the core data model and analytics base</li>
+                <li>Redis for sessions, OTPs, queues, notifications and sync work</li>
+                <li>Cloudflare R2 or Amazon S3 for certificates, media and documents</li>
+              </ul>
+            </article>
+            <article class="stack-card card">
+              <h3>AI & Access</h3>
+              <ul>
+                <li>OpenAI Platform for premium intelligence and automation workflows</li>
+                <li>Ollama-compatible local models for low-cost background operations</li>
+                <li>Email, Google, Apple, Microsoft, WhatsApp OTP and passkeys</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="stack-reasons">
+            <article class="reason-card card">
+              <span class="module-icon coral">
+                <svg><use href="#icon-globe"></use></svg>
+              </span>
+              <h3>Single app, multi-organization ecosystem</h3>
+              <p>
+                Users can switch between arts councils, universities and NGOs
+                inside one mobile experience while the platform keeps data clean.
+              </p>
+            </article>
+            <article class="reason-card card">
+              <span class="module-icon teal">
+                <svg><use href="#icon-database"></use></svg>
+              </span>
+              <h3>Historical data becomes the moat</h3>
+              <p>
+                Events, attendees, memberships, campaigns, donors and behavior
+                data are what compound, regardless of which AI model is used.
+              </p>
+            </article>
+            <article class="reason-card card">
+              <span class="module-icon sand">
+                <svg><use href="#icon-lock"></use></svg>
+              </span>
+              <h3>Enterprise-grade by design</h3>
+              <p>
+                Clear service boundaries, auditable automation and secure identity
+                layers keep the platform ready for institutions and government work.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section pricing-section reveal" id="pricing">
+          <div class="section-heading centered">
+            <p class="micro-copy">Flexible plans, powerful platform</p>
+            <h2>Plans that scale with your mission</h2>
+            <p>
+              Pricing is designed for institutions that start with event operations
+              and grow into community, memberships, fundraising and automation.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <article class="price-card card">
+              <h3>Starter</h3>
+              <div class="price">PKR 10,000 <span>/ month</span></div>
+              <ul>
+                <li>Event pages and registrations</li>
+                <li>Basic QR ticketing and check-in</li>
+                <li>Core attendee CRM</li>
+                <li>Email notifications</li>
+              </ul>
+              <a class="cta cta-outline" href="#roadmap">Get Started</a>
+            </article>
+            <article class="price-card card">
+              <h3>Growth</h3>
+              <div class="price">PKR 25,000 <span>/ month</span></div>
+              <ul>
+                <li>Memberships and renewals</li>
+                <li>WhatsApp campaigns</li>
+                <li>Certificate automation</li>
+                <li>Advanced CRM segmentation</li>
+              </ul>
+              <a class="cta cta-outline" href="#roadmap">Start Growth</a>
+            </article>
+            <article class="price-card card featured-price">
+              <div class="popular-tag">Most popular</div>
+              <h3>Pro</h3>
+              <div class="price">PKR 50,000 <span>/ month</span></div>
+              <ul>
+                <li>AI assistant and knowledge base</li>
+                <li>Donations and recurring support</li>
+                <li>Film festival workflows</li>
+                <li>AI insights and automation flows</li>
+              </ul>
+              <a class="cta cta-solid" href="#roadmap">Book Strategy Call</a>
+            </article>
+            <article class="price-card card">
+              <h3>Enterprise</h3>
+              <div class="price">PKR 100,000+ <span>/ month</span></div>
+              <ul>
+                <li>Custom workflows and integrations</li>
+                <li>Government and institutional scale</li>
+                <li>Advanced security and approvals</li>
+                <li>Dedicated onboarding and support</li>
+              </ul>
+              <a class="cta cta-outline" href="#roadmap">Talk to Sales</a>
+            </article>
+          </div>
+
+          <div class="compliance-strip">
+            <span>No setup fee assumptions</span>
+            <span>Modular rollout path</span>
+            <span>Data ownership stays with the organization</span>
+            <span>Designed for AI evolution over the next decade</span>
+          </div>
+        </section>
+
+        <section class="section roadmap-section reveal" id="roadmap">
+          <div class="roadmap-moat">
+            <article class="roadmap-card card">
+              <p class="micro-copy">The road ahead</p>
+              <h2>Building the future of events with AI at the core</h2>
+              <p>
+                The first wedge is events plus CRM. The long-term expansion is an
+                operating system for community, revenue and intelligent execution.
+              </p>
+              <ol class="timeline">
+                <li>
+                  <span class="timeline-year">2026</span>
+                  <div>
+                    <strong>Core SaaS launch</strong>
+                    <p>Event management, CRM, memberships, certificates and mobile check-in.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="timeline-year">2027</span>
+                  <div>
+                    <strong>AI marketing and donor intelligence</strong>
+                    <p>Campaign writing, donor scoring, multilingual WhatsApp automation.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="timeline-year">2028+</span>
+                  <div>
+                    <strong>Voice AI, planner AI and volunteer automation</strong>
+                    <p>AI agents that register callers, plan conferences and assign duties.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="timeline-year">2030+</span>
+                  <div>
+                    <strong>Regional expansion and predictive operations</strong>
+                    <p>Localized payments, compliance, recommendation engines and deeper foresight.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="timeline-year">2035</span>
+                  <div>
+                    <strong>Autonomous event OS</strong>
+                    <p>The platform coordinates planning, execution, engagement and insight end to end.</p>
+                  </div>
+                </li>
+              </ol>
+            </article>
+
+            <article class="moat-card card">
+              <p class="micro-copy">Long-term moat</p>
+              <h2>Built to compound. Difficult to replace.</h2>
+              <div class="moat-list">
+                <div>
+                  <span class="module-icon teal">
+                    <svg><use href="#icon-database"></use></svg>
+                  </span>
+                  <div>
+                    <strong>Event and attendee database</strong>
+                    <p>Historical participation, behavior and revenue data make recommendations smarter over time.</p>
+                  </div>
+                </div>
+                <div>
+                  <span class="module-icon coral">
+                    <svg><use href="#icon-spark"></use></svg>
+                  </span>
+                  <div>
+                    <strong>Workflow automation layer</strong>
+                    <p>Registrations, reminders, memberships, campaigns and certificates become institution-specific operating logic.</p>
+                  </div>
+                </div>
+                <div>
+                  <span class="module-icon sand">
+                    <svg><use href="#icon-globe"></use></svg>
+                  </span>
+                  <div>
+                    <strong>Payments, WhatsApp and ecosystem integrations</strong>
+                    <p>Once an organization depends on live integrations, switching costs increase sharply.</p>
+                  </div>
+                </div>
+                <div>
+                  <span class="module-icon teal">
+                    <svg><use href="#icon-users"></use></svg>
+                  </span>
+                  <div>
+                    <strong>Membership and community network effects</strong>
+                    <p>Recurring users, digital identity, verification and shared mobile adoption deepen the moat.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="final-cta card">
+            <div>
+              <p class="micro-copy">Ready to transform your event operations?</p>
+              <h2>Let’s build exceptional events and thriving communities together.</h2>
+            </div>
+            <div class="final-cta-actions">
+              <a class="cta cta-solid" href="#top">Book a Demo</a>
+              <a class="cta cta-outline" href="#modules">Explore Modules</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div>
+          <a class="brand" href="#top">AEOS</a>
+          <p>AI Event Operating System</p>
+        </div>
+        <nav class="footer-nav">
+          <a href="#product">Product</a>
+          <a href="#modules">Modules</a>
+          <a href="#stack">Stack</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#roadmap">Roadmap</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>
