@@ -7,6 +7,7 @@ build
 .expo-shared
 coverage
 *.log
+*.tsbuildinfo
 .env
 .env.local
 .env.*.local
@@ -14,4 +15,3 @@ apps/web/.next
 apps/mobile/.expo
 packages/database/src/generated
 packages/database/node_modules/.prisma
-
