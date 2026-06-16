@@ -1,0 +1,26 @@
+{
+  "name": "aeos-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AEOS monorepo for web, API, mobile and shared platform packages.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "dev:web": "npm run dev --workspace @aeos/web",
+    "dev:api": "npm run start:dev --workspace @aeos/api",
+    "dev:mobile": "npm run dev --workspace @aeos/mobile",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "db:generate": "npm run db:generate --workspace @aeos/database",
+    "db:migrate": "npm run db:migrate --workspace @aeos/database"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.2"
+  }
+}
+

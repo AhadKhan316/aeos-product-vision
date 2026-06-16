@@ -1,14 +1,60 @@
-# AEOS Vision Landing Page
+# AEOS Platform Setup
 
-This repository now contains a polished static landing page for **AEOS: AI Event Operating System**.
+This repository now has **two layers**:
 
-## Files
+1. The live public preview at the repo root.
+   - `index.html`
+   - `styles.css`
+   - `script.js`
+   - `assets/concepts/`
+2. The actual product scaffold for the AEOS SaaS platform.
+   - `apps/web` - Next.js 16 founder / product workspace
+   - `apps/api` - NestJS backend skeleton
+   - `apps/mobile` - Expo Router mobile shell
+   - `packages/contracts` - shared product definitions
+   - `packages/database` - Prisma schema and client package
+   - `docs/architecture.md` - system direction and rollout map
 
-- `index.html` - page structure and content
-- `styles.css` - visual system, layout and responsive behavior
-- `script.js` - mobile navigation and reveal animations
-- `assets/concepts/` - generated concept references used for the page direction
+## Why this setup
 
-## Preview
+Your original brief was much bigger than a landing page:
 
-Open [`index.html`](C:\Users\Abdul Ahad\Documents\AI Event Operating System (AEOS)\index.html) in a browser, or serve the folder locally if you want a URL-based preview.
+- events
+- community
+- CRM
+- memberships
+- certificates
+- WhatsApp AI
+- donations
+- film festival workflows
+- analytics
+- recommendation engine
+- mobile app
+
+So the repo is now structured like a real product base instead of a single static site.
+
+## Recommended local setup
+
+1. Copy `.env.example` to `.env`
+2. Start infrastructure:
+   - `docker compose up -d`
+3. Install dependencies:
+   - `npm install`
+4. Generate Prisma client:
+   - `npm run db:generate`
+5. Start the apps you need:
+   - `npm run dev:web`
+   - `npm run dev:api`
+   - `npm run dev:mobile`
+
+## Notes
+
+- The root static preview remains useful for GitHub Pages and investor / stakeholder sharing.
+- The Next.js app is where the full product web experience should continue.
+- The NestJS app is the API foundation where each domain module can now grow.
+- The Prisma schema already models the major AEOS business entities.
+
+## Public preview
+
+- GitHub repo: [AhadKhan316/aeos-product-vision](https://github.com/AhadKhan316/aeos-product-vision)
+- Live page: [ahadkhan316.github.io/aeos-product-vision](https://ahadkhan316.github.io/aeos-product-vision/)

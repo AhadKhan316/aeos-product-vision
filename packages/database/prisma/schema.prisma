@@ -1,0 +1,288 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OrganizationType {
+  ARTS_COUNCIL
+  NGO
+  UNIVERSITY
+  SCHOOL
+  TRAINING_INSTITUTE
+  CONFERENCE
+  FILM_FESTIVAL
+  CORPORATE
+  GOVERNMENT
+  EXHIBITION
+}
+
+enum EventMode {
+  PUBLIC
+  PRIVATE
+  INVITE_ONLY
+  PAID
+  FREE
+  HYBRID
+  ONLINE
+}
+
+enum RegistrationStatus {
+  PENDING
+  CONFIRMED
+  CHECKED_IN
+  CANCELLED
+}
+
+enum MembershipStatus {
+  ACTIVE
+  EXPIRED
+  PENDING_RENEWAL
+  CANCELLED
+}
+
+enum DonationType {
+  ONE_TIME
+  MONTHLY
+}
+
+enum CampaignChannel {
+  EMAIL
+  WHATSAPP
+  PUSH
+}
+
+enum ConversationChannel {
+  WHATSAPP
+  WEB
+  MOBILE
+}
+
+model Organization {
+  id              String            @id @default(cuid())
+  name            String
+  slug            String            @unique
+  type            OrganizationType
+  timezone        String            @default("Asia/Karachi")
+  locale          String            @default("en-PK")
+  events          Event[]
+  contacts        Contact[]
+  memberships     Membership[]
+  campaigns       Campaign[]
+  donationPages   DonationCampaign[]
+  filmFestivals   FilmFestival[]
+  certificates    CertificateTemplate[]
+  conversations   ConversationSession[]
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+}
+
+model User {
+  id                String         @id @default(cuid())
+  email             String         @unique
+  fullName          String
+  phone             String?
+  preferredLanguage String        @default("en")
+  registrations     Registration[]
+  memberships       Membership[]
+  donations         Donation[]
+  conversations     ConversationSession[]
+  contact           Contact?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+}
+
+model Contact {
+  id               String        @id @default(cuid())
+  organization     Organization  @relation(fields: [organizationId], references: [id])
+  organizationId   String
+  user             User?         @relation(fields: [userId], references: [id])
+  userId           String?       @unique
+  email            String?
+  phone            String?
+  interests        String[]
+  leadScore        Int           @default(0)
+  donorScore       Int           @default(0)
+  attendeeScore    Int           @default(0)
+  notes            String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}
+
+model Event {
+  id                String            @id @default(cuid())
+  organization      Organization      @relation(fields: [organizationId], references: [id])
+  organizationId    String
+  title             String
+  slug              String
+  summary           String
+  mode              EventMode
+  startsAt          DateTime
+  endsAt            DateTime
+  venue             String?
+  capacity          Int?
+  registrations     Registration[]
+  ticketTypes       TicketType[]
+  attendanceBatches AttendanceBatch[]
+  certificateIssues CertificateIssue[]
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@unique([organizationId, slug])
+}
+
+model TicketType {
+  id            String         @id @default(cuid())
+  event         Event          @relation(fields: [eventId], references: [id])
+  eventId       String
+  title         String
+  price         Decimal        @db.Decimal(12, 2)
+  capacity      Int?
+  registrations Registration[]
+}
+
+model Registration {
+  id              String             @id @default(cuid())
+  event           Event              @relation(fields: [eventId], references: [id])
+  eventId         String
+  user            User               @relation(fields: [userId], references: [id])
+  userId          String
+  ticketType      TicketType?        @relation(fields: [ticketTypeId], references: [id])
+  ticketTypeId    String?
+  status          RegistrationStatus @default(CONFIRMED)
+  qrCode          String             @unique
+  certificateIssue CertificateIssue?
+  checkedInAt     DateTime?
+  groupCode       String?
+  createdAt       DateTime           @default(now())
+}
+
+model AttendanceBatch {
+  id          String   @id @default(cuid())
+  event       Event    @relation(fields: [eventId], references: [id])
+  eventId     String
+  syncedAt    DateTime?
+  deviceLabel String?
+  createdAt   DateTime @default(now())
+}
+
+model Membership {
+  id               String           @id @default(cuid())
+  organization     Organization     @relation(fields: [organizationId], references: [id])
+  organizationId   String
+  user             User             @relation(fields: [userId], references: [id])
+  userId           String
+  planName         String
+  status           MembershipStatus @default(ACTIVE)
+  qrCode           String           @unique
+  startsAt         DateTime
+  expiresAt        DateTime
+  familyGroupCode  String?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+}
+
+model CertificateTemplate {
+  id              String             @id @default(cuid())
+  organization    Organization       @relation(fields: [organizationId], references: [id])
+  organizationId  String
+  title           String
+  verificationUrl String?
+  issues          CertificateIssue[]
+  createdAt       DateTime           @default(now())
+}
+
+model CertificateIssue {
+  id             String               @id @default(cuid())
+  template       CertificateTemplate  @relation(fields: [templateId], references: [id])
+  templateId     String
+  event          Event                @relation(fields: [eventId], references: [id])
+  eventId        String
+  registration   Registration         @relation(fields: [registrationId], references: [id])
+  registrationId String               @unique
+  qrCode         String               @unique
+  issuedAt       DateTime             @default(now())
+}
+
+model DonationCampaign {
+  id              String      @id @default(cuid())
+  organization    Organization @relation(fields: [organizationId], references: [id])
+  organizationId  String
+  title           String
+  slug            String
+  recurringEnabled Boolean    @default(false)
+  donations       Donation[]
+  createdAt       DateTime    @default(now())
+
+  @@unique([organizationId, slug])
+}
+
+model Donation {
+  id            String        @id @default(cuid())
+  campaign      DonationCampaign @relation(fields: [campaignId], references: [id])
+  campaignId    String
+  donor         User          @relation(fields: [donorId], references: [id])
+  donorId       String
+  amount        Decimal       @db.Decimal(12, 2)
+  type          DonationType
+  donatedAt     DateTime      @default(now())
+}
+
+model Campaign {
+  id             String          @id @default(cuid())
+  organization   Organization    @relation(fields: [organizationId], references: [id])
+  organizationId String
+  title          String
+  channel        CampaignChannel
+  subject        String?
+  body           String
+  scheduledAt    DateTime?
+  createdAt      DateTime        @default(now())
+}
+
+model ConversationSession {
+  id             String             @id @default(cuid())
+  organization   Organization       @relation(fields: [organizationId], references: [id])
+  organizationId String
+  user           User?              @relation(fields: [userId], references: [id])
+  userId         String?
+  channel        ConversationChannel
+  locale         String             @default("en")
+  messages       ConversationMessage[]
+  createdAt      DateTime           @default(now())
+}
+
+model ConversationMessage {
+  id          String              @id @default(cuid())
+  session     ConversationSession @relation(fields: [sessionId], references: [id])
+  sessionId   String
+  role        String
+  content     String
+  createdAt   DateTime            @default(now())
+}
+
+model FilmFestival {
+  id             String           @id @default(cuid())
+  organization   Organization     @relation(fields: [organizationId], references: [id])
+  organizationId String
+  title          String
+  year           Int
+  submissions    FilmSubmission[]
+  createdAt      DateTime         @default(now())
+}
+
+model FilmSubmission {
+  id             String        @id @default(cuid())
+  festival       FilmFestival  @relation(fields: [festivalId], references: [id])
+  festivalId     String
+  submitterName  String
+  submitterEmail String
+  filmTitle      String
+  runtimeMinutes Int?
+  score          Int?
+  awardLabel     String?
+  createdAt      DateTime      @default(now())
+}

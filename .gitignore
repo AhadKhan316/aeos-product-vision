@@ -1,0 +1,17 @@
+node_modules
+.turbo
+.next
+dist
+build
+.expo
+.expo-shared
+coverage
+*.log
+.env
+.env.local
+.env.*.local
+apps/web/.next
+apps/mobile/.expo
+packages/database/src/generated
+packages/database/node_modules/.prisma
+

@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "AEOS",
+    "slug": "aeos-mobile",
+    "scheme": "aeos",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
+

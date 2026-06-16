@@ -1,0 +1,23 @@
+{
+  "name": "@aeos/database",
+  "private": true,
+  "version": "0.1.0",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo \"Database package uses Prisma schema checks once installed\"",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev"
+  },
+  "dependencies": {
+    "@prisma/client": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.3",
+    "prisma": "^7.0.0",
+    "typescript": "^5.8.2"
+  }
+}
+
